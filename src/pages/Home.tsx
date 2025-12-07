@@ -223,7 +223,7 @@ export default function Home() {
               </div>
               <h2 className="mb-6">Introducing Vibe_Coding.core</h2>
               <p className="text-gray-300 mb-8">
-                An AI-assisted coding workflow that lets you build apps, games, and systems by talking. Experience the future of software development.
+                Learn to build software by thinking out loud. Turn your ideas into code through guided AI conversations.
               </p>
               <Link
                 to="/vibe-coding"
