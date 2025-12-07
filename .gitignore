@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.vite/
+
+# Archives and outputs
+*.zip
+*.log
+
+# Env/config
+.env
+.env.*
+
+# OS / editor cruft
+.DS_Store
+.vscode/
+.idea/

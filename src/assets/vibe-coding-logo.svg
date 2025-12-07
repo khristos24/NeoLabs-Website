@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 120" role="img" aria-label="Vibe Coding logo placeholder">
+  <defs>
+    <linearGradient id="vc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8a5cff"/>
+      <stop offset="100%" stop-color="#c47bff"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="10" width="120" height="100" rx="22" fill="#1e1e26"/>
+  <path d="M40 50l15 35 15-50 15 50 15-35" fill="none" stroke="url(#vc)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="45" cy="40" r="6" fill="url(#vc)"/>
+  <circle cx="95" cy="40" r="6" fill="url(#vc)"/>
+</svg>
