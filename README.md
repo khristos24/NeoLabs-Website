@@ -90,3 +90,12 @@ The application is ready to run. All routes are configured and components are bu
 - Admin portal is accessible at `/vibe-coding/admin`
 - All animations are optimized for performance
 - Typography follows Tailwind v4 best practices
+
+## Vibe Coding commerce env
+
+Create `.env` with:
+
+- `VITE_API_BASE_URL` backend API URL
+- `VITE_PAYSTACK_PUBLIC_KEY` Paystack public key
+
+Payment success on `/vibe-coding/pricing` calls backend `POST /commerce/create-access-code` and shows: `Check your email for your vibe_coding.core access code`.
