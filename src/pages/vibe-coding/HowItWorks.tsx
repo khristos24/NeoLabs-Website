@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+﻿import { motion } from 'framer-motion';
 import { MessageSquare, Brain, Code, Smartphone, CheckCircle, ArrowRight, BookOpen } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -8,19 +8,19 @@ export default function HowItWorks() {
       step: 1,
       icon: MessageSquare,
       title: 'Home: Daily Feed',
-      description: 'Resume learning, pick a daily prompt, and keep your streak alive with “what to build today”.',
+      description: 'AI-curated "what to build today" feed with daily prompts that keep your streak alive—authored by the same AI that helped build Vibe_Coding.core.',
       details: [
-        'Daily prompt challenge rotates automatically',
-        'Featured labs refreshed weekly',
+        'Daily prompt challenge authored by AI',
+        'Featured labs refreshed weekly from the AI pool',
         'Suggestions adapt to your recent lessons',
-        'Optional push nudges for streaks',
+        'Optional nudges to keep streaks alive',
       ],
     },
     {
       step: 2,
       icon: Brain,
-      title: 'Core: Guided Curriculum',
-      description: 'Short videos, write-ups, activities, mid-quiz, and exams that unlock the next module.',
+      title: 'Core: AI-Written Curriculum',
+      description: 'Short videos, write-ups, and activities crafted with AI assistance to teach AI-assisted coding—the same approach we used to build this product.',
       details: [
         'AI help button on every activity',
         'Mid-section recap triggers automatically',
@@ -32,7 +32,7 @@ export default function HowItWorks() {
       step: 3,
       icon: Code,
       title: 'Labs: Build with AI',
-      description: 'Prompt-driven projects with scaffolded starters, exports, and rotating mini-challenges.',
+      description: 'Prompt-driven projects with AI-scaffolded starters—the exact workflow we used to code most of this app.',
       details: [
         'AI generates starter prompts or code',
         'Weekly lab rotations from a content pool',
@@ -44,7 +44,7 @@ export default function HowItWorks() {
       step: 4,
       icon: BookOpen,
       title: 'Library: Prompt Packs',
-      description: 'Glossary, reusable prompts, and copy-ready snippets for debugging and quick builds.',
+      description: 'Glossary, reusable prompts, and snippets authored and refreshed by AI to speed you up.',
       details: [
         'Prompt packs rotate weekly',
         'Auto-tagged glossary and snippets',
@@ -56,7 +56,7 @@ export default function HowItWorks() {
       step: 5,
       icon: Smartphone,
       title: 'Profile: Access & Offline',
-      description: 'Manage scholarship codes, cohort tags, offline locker, security PIN, and badges.',
+      description: 'Manage codes, locker, PIN, and badges—the same flow we use to ship AI-built updates across devices.',
       details: [
         'Scholarship and referral codes with expiry',
         'Offline downloads with optional PIN',
@@ -101,7 +101,7 @@ export default function HowItWorks() {
           >
             <h1 className="mb-6 text-white">How Vibe_Coding Works</h1>
             <p className="text-gray-300">
-              A structured, automation-ready learning flow powered by conversational AI, n8n, and Supabase.
+              A structured, automation-ready flow powered by the same AI-driven process that built this toolkit.
             </p>
           </motion.div>
         </div>
@@ -291,3 +291,4 @@ export default function HowItWorks() {
     </div>
   );
 }
+

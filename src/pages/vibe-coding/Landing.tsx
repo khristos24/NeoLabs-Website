@@ -8,22 +8,22 @@ export default function VibeCodingLanding() {
     {
       icon: MessageSquare,
       title: 'Home',
-      description: 'Daily prompt challenge, ‚Äúwhat to build today‚Äù, streaks, and personalized feed.',
+      description: 'AI-curated ìwhat to build todayî feed, daily prompt challenges, and streaks to keep you shipping.',
     },
     {
       icon: Sparkles,
       title: 'Core',
-      description: 'Structured lessons with videos, write-ups, practice prompts, mid-quiz, and exams.',
+      description: 'AI-assisted lessons, write-ups, practice prompts, mid-quizzes, and exams to unlock the next module.',
     },
     {
       icon: Code,
       title: 'Labs',
-      description: 'AI-scaffolded projects, rotating challenges, and exportable builds to ship fast.',
+      description: 'AI-scaffolded projects and rotating challengesóthe same workflow we used to code this product.',
     },
     {
       icon: Zap,
       title: 'Library',
-      description: 'Glossary, prompt packs, and reusable code snippets to debug and build on the go.',
+      description: 'Glossary, prompt packs, and reusable snippets authored and refreshed by AI.',
     },
     {
       icon: Brain,
@@ -100,11 +100,11 @@ export default function VibeCodingLanding() {
             </motion.div>
             
             <h1 className="mb-6 text-white">
-              Coding with a Conversation
+              Built by AI, for learning with AI
             </h1>
             
             <p className="text-gray-300 max-w-3xl mx-auto mb-12">
-              Vibe_Coding.core is a mobile-first, Learning toolkit built around AI-assisted coding. From video lessons, to activities/quizzies, to real time examples, be emmerssed in the world of building software with merely human readable words.
+              Vibe_Coding.core is a learning toolkit for AI-assisted codingóbuilt as a stunt with AI doing most of the work. Learn how to ship software with plain language, guided by the same AI patterns used to create it.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
@@ -187,7 +187,7 @@ export default function VibeCodingLanding() {
           >
             <h2 className="mb-4 text-white">How It Works</h2>
             <p className="text-gray-300 max-w-2xl mx-auto">
-              Four simple steps from idea to deployment
+              How this AI-built toolkit teaches you to build with AI
             </p>
           </motion.div>
 

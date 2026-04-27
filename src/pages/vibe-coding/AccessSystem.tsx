@@ -8,7 +8,7 @@ export default function AccessSystem() {
       icon: Key,
       title: 'Buy the Course',
       description: 'One-time payment for lifetime access',
-      price: '$59',
+      price: '₦60,000',
       features: ['Full platform access', 'All AI features', 'Lifetime updates', 'Offline locker'],
     },
     {
@@ -29,7 +29,7 @@ export default function AccessSystem() {
       icon: Award,
       title: 'Bootcamp Access',
       description: 'Included with our coding bootcamp',
-      price: '$249',
+      price: '₦120,000',
       features: ['Live instruction', 'Vibe_Coding access', 'Mentorship', 'Certificate'],
     },
     {

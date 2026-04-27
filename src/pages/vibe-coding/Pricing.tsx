@@ -1,6 +1,7 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Gift, GraduationCap, Key, ArrowRight } from 'lucide-react';
+import { vibeApi } from '../../lib/vibeApi';
 
 declare global {
   interface Window {
@@ -18,7 +19,6 @@ declare global {
   }
 }
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:4015';
 const PAYSTACK_PUBLIC_KEY = import.meta.env.VITE_PAYSTACK_PUBLIC_KEY ?? '';
 
 const PRICE_MAP = {
@@ -82,31 +82,28 @@ export default function Pricing() {
     setRedeemMessage(null);
 
     try {
-      const accessToken = window.localStorage.getItem('vcc_access_token');
-      const response = await fetch(`${API_BASE}/access-keys/redeem`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {})
-        },
-        body: JSON.stringify({ code: redeemCode.trim() })
-      });
+      const accessToken = window.localStorage.getItem('vcc_access_token') ?? undefined;
+      await vibeApi.redeemAccessCode(redeemCode.trim(), accessToken);
 
-      if (response.status === 401) {
-        setRedeemMessage('Sign in from the mobile app first, then redeem this code again.');
-        return;
+      if (accessToken) {
+        const status = await vibeApi.entitlementStatus(accessToken);
+        setRedeemMessage(
+          status.active
+            ? 'Access code verified. Your entitlement is now active.'
+            : 'Access code redeemed. Please refresh from the mobile app to confirm unlock status.'
+        );
+      } else {
+        setRedeemMessage('Access code redeemed. Sign in from the mobile app to sync entitlement status.');
       }
 
-      const payload = await response.json();
-      if (!response.ok) {
-        setRedeemMessage(payload?.error ?? 'Could not redeem access code.');
-        return;
-      }
-
-      setRedeemMessage('Access code verified. Your entitlement is now active.');
       setRedeemCode('');
-    } catch {
-      setRedeemMessage('Could not connect to backend. Please try again.');
+    } catch (error: any) {
+      const text = String(error?.message ?? '');
+      if (text.includes('401')) {
+        setRedeemMessage('Sign in from the mobile app first, then redeem this code again.');
+      } else {
+        setRedeemMessage('Could not redeem access code right now. Please try again.');
+      }
     } finally {
       setRedeemLoading(false);
     }
@@ -144,21 +141,23 @@ export default function Pricing() {
         ref: `vcc_${Date.now()}`,
         callback: async (response) => {
           try {
-            const createCodeRes = await fetch(`${API_BASE}/commerce/create-access-code`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                email: purchaseEmail.trim(),
-                order_id: response.reference,
-                product_id: purchasePlan
-              })
-            });
-            const body = await createCodeRes.json();
-            if (!createCodeRes.ok) {
-              setPurchaseMessage(body?.error ?? 'Payment completed, but code generation failed. Contact support.');
+            const verification = await vibeApi.verifyPaystack(response.reference);
+            const verified = Boolean((verification as any)?.status && (verification as any)?.data);
+            if (!verified) {
+              setPurchaseMessage('Payment verification failed. Contact support with your reference.');
               return;
             }
-            setPurchaseMessage(body?.message ?? 'Check your email for your vibe_coding.core access code');
+
+            const body = await vibeApi.createAccessCodeFromPurchase({
+              email: purchaseEmail.trim(),
+              order_id: response.reference,
+              product_id: purchasePlan
+            });
+            if ((body as any)?.error) {
+              setPurchaseMessage((body as any).error ?? 'Payment completed, but code generation failed. Contact support.');
+              return;
+            }
+            setPurchaseMessage((body as any)?.message ?? 'Check your email for your vibe_coding.core access code');
             setShowPurchaseForm(false);
           } catch {
             setPurchaseMessage('Payment completed, but backend callback failed. Contact support.');
@@ -585,3 +584,5 @@ export default function Pricing() {
     </div>
   );
 }
+
+
