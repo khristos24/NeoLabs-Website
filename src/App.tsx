@@ -12,7 +12,6 @@ import VibeCodingLanding from './pages/vibe-coding/Landing';
 import HowItWorks from './pages/vibe-coding/HowItWorks';
 import AccessSystem from './pages/vibe-coding/AccessSystem';
 import Pricing from './pages/vibe-coding/Pricing';
-import Admin from './pages/vibe-coding/Admin';
 import AppSync from './pages/vibe-coding/AppSync';
 
 export default function App() {
@@ -32,7 +31,6 @@ export default function App() {
           <Route path="/vibe-coding/how-it-works" element={<HowItWorks />} />
           <Route path="/vibe-coding/access" element={<AccessSystem />} />
           <Route path="/vibe-coding/pricing" element={<Pricing />} />
-          <Route path="/vibe-coding/admin" element={<Admin />} />
           <Route path="/vibe-coding/sync" element={<AppSync />} />
         </Routes>
         <Footer />
